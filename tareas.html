@@ -5,11 +5,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <script src="tareas.js"></script>
+    <script src="tareas.js" defer></script>
+    <style>
+        .high {
+            background-color: lightcoral;
+        }
+
+        .medium {
+            background-color: lightyellow;
+        }
+
+        .low {
+            background-color: lightgreen;
+        }
+    </style>
 </head>
 
 <body>
+    <form action="" id="form-create-task">
+        <p>
+            <label for="project">Proyecto: </label>
+            <select name="project" id="project" required>
+                <option value="" selected disabled>Elige un projecto</option>
+            </select>
+        </p>
+        <p>
+            <label for="title">Titulo</label>
+            <input required minlength="3" type="text" name="title" id="title">
+        </p>
+        <p>
+            <label for="priority">Prioridad</label>
+            <select id="priority" required>
+                <option selected disabled value="">Elje una opción</option>
+                <option value="high" class="high">Alta</option>
+                <option value="medium" class="medium">Media</option>
+                <option value="low" class="low">Baja</option>
+            </select>
+        </p>
+        <p>
+            <input type="checkbox" name="start-node" id="start-node">
+            <label for="start-node">Nodo de inicio</label>
+        </p>
+        <button type="submit">Crear</button>
+    </form>
     <h1>Tareas</h1>
+    <ul id="tasks-list"></ul>
 </body>
 
 </html>
